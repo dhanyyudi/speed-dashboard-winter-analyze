@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Road Speed Analysis - Winter vs Non-Winter</title>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header Section -->
+      <div class="header">
+        <h1>Road Speed Analysis Dashboard</h1>
+        <p class="subtitle">
+          Comparative Analysis of Traffic Speed: Winter vs Non-Winter Seasons
+        </p>
+        <div class="season-info">
+          <div class="season-badge">
+            <span class="icon">❄️</span>
+            <span class="text"
+              ><strong>Winter:</strong> December - February</span
+            >
+          </div>
+          <div class="season-badge">
+            <span class="icon">☀️</span>
+            <span class="text"
+              ><strong>Non-Winter:</strong> March - November</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Input Section -->
+      <div class="data-input" id="dataInputSection">
+        <h3>📊 Data Management</h3>
+        <div class="input-options">
+          <button class="btn primary" onclick="DataManager.showDataOptions()">
+            <span class="btn-icon">📂</span> Load Data
+          </button>
+          <button class="btn secondary" onclick="DataManager.uploadCSV()">
+            <span class="btn-icon">📤</span> Upload CSV
+          </button>
+          <button class="btn accent" onclick="DataManager.loadSampleData()">
+            <span class="btn-icon">📋</span> Use Sample Data
+          </button>
+          <button class="btn info" onclick="DataManager.clearData()">
+            <span class="btn-icon">🗑️</span> Clear Data
+          </button>
+        </div>
+
+        <!-- Hidden file input -->
+        <input
+          type="file"
+          id="csvFileInput"
+          accept=".csv"
+          style="display: none"
+          onchange="DataManager.handleFileUpload(event)"
+        />
+
+        <!-- Manual Input Area (Initially Hidden) -->
+        <div
+          id="manualInputArea"
+          class="manual-input-area"
+          style="display: none"
+        >
+          <h4>Manual Data Entry</h4>
+          <p class="description">
+            Enter your data below. Format:
+            <code>road_type, season, speed_kmph</code>
+          </p>
+          <textarea
+            id="dataInput"
+            placeholder="Enter your data here:
+primary,Winter,34.68
+primary,Non-Winter,41.27
+residential,Winter,22.44
+residential,Non-Winter,22.31"
+          ></textarea>
+          <div class="button-group">
+            <button
+              class="btn primary"
+              onclick="DataManager.processManualData()"
+            >
+              <span class="btn-icon">📈</span> Process Data
+            </button>
+            <button
+              class="btn secondary"
+              onclick="DataManager.hideManualInput()"
+            >
+              <span class="btn-icon">❌</span> Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="summary-cards" id="summaryCards" style="display: none">
+        <!-- Will be populated dynamically -->
+      </div>
+
+      <!-- Main Dashboard -->
+      <div class="dashboard" id="mainDashboard" style="display: none">
+        <!-- First Row -->
+        <div class="card">
+          <h2><span class="icon">📊</span> Speed Comparison by Road Type</h2>
+          <div class="chart-container">
+            <canvas id="barChart"></canvas>
+          </div>
+          <div class="legend">
+            <div class="legend-item">
+              <div class="legend-color winter-color"></div>
+              <span>Winter Season</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color non-winter-color"></div>
+              <span>Non-Winter Season</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span class="icon">🎯</span> Multi-Dimensional Speed Analysis</h2>
+          <div class="chart-container">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Second Row -->
+        <div class="card">
+          <h2><span class="icon">📉</span> Speed Reduction Analysis</h2>
+          <div class="chart-container small">
+            <canvas id="reductionChart"></canvas>
+          </div>
+          <div class="stats-grid" id="statsGrid">
+            <!-- Will be populated dynamically -->
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span class="icon">📈</span> Seasonal Speed Trends</h2>
+          <div class="chart-container">
+            <canvas id="lineChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Data Stats (for CSV uploads) -->
+      <div class="card full-width" id="additionalStats" style="display: none">
+        <h2><span class="icon">📊</span> Additional Statistics</h2>
+        <div class="additional-stats-grid" id="additionalStatsGrid">
+          <!-- Will be populated when CSV contains extra columns -->
+        </div>
+      </div>
+
+      <!-- Insights Section -->
+      <div class="card full-width" id="insightsSection" style="display: none">
+        <h2><span class="icon">💡</span> Key Insights & Analysis</h2>
+        <div class="insight-box">
+          <h3>Analysis Results:</h3>
+          <ul id="insightsList">
+            <li>No data loaded yet</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Processing data...</p>
+      </div>
+    </div>
+
+    <!-- Custom Scripts -->
+    <script src="data-manager.js"></script>
+    <script src="chart-manager.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
